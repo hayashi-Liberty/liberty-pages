@@ -488,8 +488,14 @@ const tabs=[...document.querySelectorAll('.tab')],panes=[...document.querySelect
 function show(k){tabs.forEach(b=>{const on=b.dataset.tab===k;b.style.background=on?'#1B3676':'#fff';b.style.color=on?'#fff':'#1B3676';b.setAttribute('aria-selected',on)});panes.forEach(p=>p.hidden=p.dataset.pane!==k)}
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));show('msg');
 const btn=document.querySelector('#form button[type=submit]');const f=btn&&btn.closest('form');
-const done=()=>{const s=document.createElement('div');s.style.cssText='padding:24px 8px;text-align:center;color:#1C2353';s.innerHTML='<p style="margin:0;font-size:20px;font-weight:900">お申し込みありがとうございます</p><p style="margin:12px 0 0;font-size:15px;line-height:1.9">3営業日以内に、商圏診断を1枚にまとめてメールでお送りします。</p><p style="margin:12px 0 0;font-size:12px">※確認用ページのため、現在は実際には送信されません。</p>';(f||btn).replaceWith(s)};
-if(f){f.addEventListener('submit',e=>{e.preventDefault();done()})}else if(btn){btn.type='button';btn.addEventListener('click',done)}
+const done=()=>{const s=document.createElement('div');s.style.cssText='padding:24px 8px;text-align:center;color:#1C2353';s.innerHTML='<p style="margin:0;font-size:20px;font-weight:900">お申し込みありがとうございます</p><p style="margin:12px 0 0;font-size:15px;line-height:1.9">3営業日以内に、商圏診断を1枚にまとめてメールでお送りします。</p>';(f||btn).replaceWith(s)};
+const U='https://docs.google.com/forms/d/e/1FAIpQLSdrrtplc8mMwnzU6Uu-Un7KHZ7vOfqofCDEDQjQM62jjdPACg/formResponse';
+const M={'f-company':'291139665','f-sei':'1967118270','f-count':'381296733','f-mail':'1486023581','f-addr':'96413804'};
+const send=()=>{const b=new URLSearchParams();for(const k in M){const el=document.getElementById(k);b.append('entry.'+M[k],el?el.value.trim():'')}
+b.append('entry.145093738',(document.getElementById('page').dataset.aud==='single'?'1〜3店舗':'多店舗・本部'));
+const lab=btn.innerHTML;btn.disabled=true;btn.textContent='送信中…';
+fetch(U,{method:'POST',mode:'no-cors',body:b}).then(done).catch(()=>{btn.disabled=false;btn.innerHTML=lab;let w=document.getElementById('f-err');if(!w){w=document.createElement('p');w.id='f-err';w.style.cssText='margin:12px 0 0;color:#B3261E;font-size:14px;font-weight:700';btn.after(w)}w.textContent='送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。'})};
+if(f){f.addEventListener('submit',e=>{e.preventDefault();send()})}else if(btn){btn.type='button';btn.addEventListener('click',()=>{const els=['f-company','f-sei','f-count','f-mail','f-addr','f-agree'].map(i=>document.getElementById(i));for(const el of els){if(el&&!el.reportValidity())return}send()})}
 }</script>
 
 </body></html>
