@@ -18,6 +18,8 @@ for path,bodyf,title,desc in PAGES:
     else: robots='<meta name="robots" content="noindex,nofollow">\n'
     h=head.replace('{{TITLE}}',title).replace('{{DESC}}',desc).replace('{{ROBOTS}}\n',robots).replace('{{ROBOTS}}',robots)
     tail=(tt if path=='' else '\n</div>\n')+tc
+    df=bodyf.replace('.body.html','.draft.body.html')
+    if mode=='staging' and os.path.exists(os.path.join(S,df)): bodyf=df
     page=(h+header+r(bodyf)+footer+tail).replace('{{R}}',R)
     assert '{{' not in page,(path,page[page.find('{{'):page.find('{{')+40])
     d=os.path.join(out,path); os.makedirs(d,exist_ok=True)
