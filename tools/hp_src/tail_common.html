@@ -1,0 +1,13 @@
+<script>{const O='「『（';let t;
+const blockOf=e=>{while(e&&getComputedStyle(e).display.startsWith('inline'))e=e.parentElement;return e};
+const run=()=>{const root=document.getElementById('page');
+root.querySelectorAll('span.lt').forEach(s=>{const p=s.parentNode;p.replaceChild(document.createTextNode(s.textContent),s);p.normalize()});
+const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];let n;while(n=w.nextNode()){if(!n.parentElement.closest('script,style,svg,button,a,input'))ns.push(n)}
+const r=document.createRange();const rc=(nd,i)=>{r.setStart(nd,i);r.setEnd(nd,i+1);const b=r.getClientRects();return b.length?b[0]:null};
+ns.forEach(nd=>{const s=nd.data;for(let i=s.length-1;i>=0;i--){if(!O.includes(s[i]))continue;const b=blockOf(nd.parentElement);if(!b)continue;const ta=getComputedStyle(b).textAlign;const mid=(ta==='center'||ta==='right'||ta==='end');
+const c=rc(nd,i);if(!c||!c.width)continue;let prev=null,pc='';if(i>0){prev=rc(nd,i-1);pc=s[i-1]}else{const pw=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);pw.currentNode=nd;let q=pw.previousNode();while(q&&!q.data.trim())q=pw.previousNode();if(q){prev=rc(q,q.data.length-1);pc=q.data[q.data.length-1]}}
+const same=prev&&prev.width&&Math.abs(prev.top-c.top)<c.height*0.6&&prev.left<c.left;if(same?!'、。」』）'.includes(pc):mid)continue;
+const tail=nd.splitText(i);tail.splitText(1);const sp=document.createElement('span');sp.className='lt';sp.style.marginLeft='-0.5em';tail.parentNode.replaceChild(sp,tail);sp.appendChild(tail)}})};
+const go=()=>{clearTimeout(t);t=setTimeout(run,120)};
+addEventListener('load',go);addEventListener('resize',go);document.addEventListener('toggle',go,true);document.addEventListener('click',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);go()}</script>
+</body></html>
